@@ -1,4 +1,4 @@
-import { IsOptional, IsString, IsMongoId } from 'class-validator';
+import { IsOptional, IsString, IsMongoId, IsNumber } from 'class-validator';
 import { PaginationDto } from '../../common/dto/pagination.dto';
 
 export class QueryExpenseDto extends PaginationDto {
@@ -29,4 +29,28 @@ export class QueryExpenseDto extends PaginationDto {
   @IsString()
   @IsOptional()
   endDate?: string;
+
+  @IsNumber()
+  @IsOptional()
+  minAmount?: number;
+
+  @IsNumber()
+  @IsOptional()
+  maxAmount?: number;
+
+  @IsString()
+  @IsOptional()
+  paymentMethod?: string;
+
+  @IsString()
+  @IsOptional()
+  q?: string;
+
+  @IsString()
+  @IsOptional()
+  sortBy?: string;
+
+  @IsString()
+  @IsOptional()
+  sortOrder?: 'asc' | 'desc';
 }

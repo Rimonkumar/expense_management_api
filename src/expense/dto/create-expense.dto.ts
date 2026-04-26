@@ -6,6 +6,8 @@ import {
   IsDateString,
   IsOptional,
   Min,
+  IsEnum,
+  IsArray,
 } from 'class-validator';
 
 export class CreateExpenseDto {
@@ -41,4 +43,22 @@ export class CreateExpenseDto {
   @IsString()
   @IsOptional()
   userEmail?: string;
+
+  @IsString()
+  @IsOptional()
+  @IsEnum(['cash', 'bkash', 'card', 'other'])
+  paymentMethod?: string;
+
+  @IsArray()
+  @IsString({ each: true })
+  @IsOptional()
+  tags?: string[];
+
+  @IsOptional()
+  receipt?: {
+    fileId: string;
+    url: string;
+    mime: string;
+    size: number;
+  };
 }
